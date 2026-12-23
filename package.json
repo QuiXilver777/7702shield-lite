@@ -1,0 +1,29 @@
+{
+  "name": "7702shield-lite",
+  "version": "1.0.0",
+  "description": "Zero-dependency scanner for EIP-7702 delegation, EIP-5792 batching, Base USDC vs bridged USDbC, and payment replay-lock footguns. CLI + GitHub Action.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "7702shield": "bin/7702shield.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/lite.test.mjs"
+  },
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuiXilver777/7702shield-lite.git"
+  },
+  "homepage": "https://quixilver777.github.io/7702shield-lite/"
+}

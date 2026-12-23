@@ -1,0 +1,68 @@
+name: "7702shield-lite"
+description: "Fail CI when Solidity or off-chain code has EIP-7702 delegation, EIP-5792 batching, Base USDC vs bridged USDbC, or payment replay-lock footguns."
+author: "QuiXilver777"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "File or directory to scan (space-separated paths allowed)."
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity that fails the job: error, warning, note, or none."
+    required: false
+    default: "error"
+  sarif-file:
+    description: "Where to write the SARIF report (upload with github/codeql-action/upload-sarif). Empty disables."
+    required: false
+    default: "7702shield.sarif"
+outputs:
+  errors:
+    description: "Number of error-level findings."
+    value: ${{ steps.scan.outputs.errors }}
+  warnings:
+    description: "Number of warning-level findings."
+    value: ${{ steps.scan.outputs.warnings }}
+  sarif-file:
+    description: "Path of the SARIF report, if written."
+    value: ${{ steps.scan.outputs.sarif }}
+runs:
+  using: "composite"
+  steps:
+    - name: Run 7702shield-lite
+      id: scan
+      shell: bash
+      env:
+        SH_PATH: ${{ inputs.path }}
+        SH_FAIL_ON: ${{ inputs.fail-on }}
+        SH_SARIF: ${{ inputs.sarif-file }}
+        SH_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -uo pipefail
+        if ! command -v node >/dev/null 2>&1; then
+          echo "::error::7702shield-lite needs Node.js 18+ on the runner (add actions/setup-node)."
+          exit 2
+        fi
+        args=()
+        for p in $SH_PATH; do args+=("$p"); done
+        code=0
+        node "$SH_ACTION_PATH/bin/7702shield.mjs" check "${args[@]}" --fail-on "$SH_FAIL_ON" --no-color || code=$?
+        node "$SH_ACTION_PATH/bin/7702shield.mjs" check "${args[@]}" --fail-on none --format json --output 7702shield.json >/dev/null || true
+        if [ -n "$SH_SARIF" ]; then
+          node "$SH_ACTION_PATH/bin/7702shield.mjs" check "${args[@]}" --fail-on none --sarif --output "$SH_SARIF" >/dev/null || true
+          echo "sarif=$SH_SARIF" >> "$GITHUB_OUTPUT"
+        fi
+        errors=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("7702shield.json","utf8")).summary.error)')
+        warnings=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("7702shield.json","utf8")).summary.warning)')
+        echo "errors=$errors" >> "$GITHUB_OUTPUT"
+        echo "warnings=$warnings" >> "$GITHUB_OUTPUT"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          {
+            echo "### 7702shield-lite"
+            echo ""
+            echo "Errors: **$errors**, warnings: **$warnings**"
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        if [ "$code" = "2" ]; then exit 2; fi
+        exit "$code"
