@@ -22,6 +22,23 @@ main{max-width:820px;margin:0 auto}a{color:#93c5fd}code,pre{background:#141b33;b
 <p>Every verified Base USDC purchase is a backer. At 10, 25 and 50 backers, extra modules unlock for <b>all</b> holders, including earlier ones. <a href="https://shield7702-checkout.revenue-agent-jw.workers.dev/">Get 7702Shield Vault ($39 USDC on Base)</a> · <a href="https://shield7702-checkout.revenue-agent-jw.workers.dev/api/progress">live progress JSON</a></p>
 </div>
 
+<section class="qx-demo" id="try-live">
+<h2>Try It Live (Paste &amp; Scan)</h2>
+<p class="qx-privacy">Runs the real 7702shield-lite rules <b>100% in your browser</b>. Nothing you paste is uploaded or leaves this tab.</p>
+<div class="qx-demo-bar">
+<button type="button" id="qx-load">Load Broken Sample</button>
+<label for="qx-lang">Language:</label>
+<select id="qx-lang"><option value=".ts">TypeScript / JavaScript</option><option value=".sol">Solidity / Vyper</option><option value=".py">Python</option><option value=".rs">Rust / Go</option><option value=".json">Config JSON / TOML / YAML</option></select>
+<button type="button" id="qx-run">Run Live Scan</button>
+</div>
+<textarea id="qx-code" spellcheck="false" aria-label="Code to scan" placeholder="Paste Solidity, TypeScript or config here, or click Load Broken Sample."></textarea>
+<p class="qx-status" id="qx-status" aria-live="polite"></p>
+<div id="qx-results" aria-live="polite"></div>
+<noscript><p>The live demo needs JavaScript. The free CLI works without it: <code>npx github:QuiXilver777/7702shield-lite check ./src</code></p></noscript>
+</section>
+<link rel="stylesheet" href="demo.css">
+<script type="module" src="./demo.js"></script>
+
 <div class="card">
 <h2>Install</h2>
 <pre>npx github:QuiXilver777/7702shield-lite check ./src
@@ -51,4 +68,5 @@ node bin/7702shield.mjs decode 0xef0100&lt;20-byte address&gt;</pre>
 </ul>
 </div>
 <footer class="muted">MIT License · QuiXilver777</footer>
-</main></body></html>
+</main><footer class="qx-more" style="max-width:860px;margin:32px auto 24px;padding:16px 20px 0;border-top:1px solid rgba(128,128,128,.25);font-size:.9rem;opacity:.85"><p>More free MIT tools by <a href="https://github.com/QuiXilver777">QuiXilver777</a>: <a href="https://quixilver777.github.io/n8n-web3-compliance-workflows/">n8n Web3 compliance workflows</a> &middot; <a href="https://quixilver777.github.io/splitkit-verify/">SplitKit Verify</a> &middot; <a href="https://quixilver777.github.io/agave5-preflight/">Agave5 Preflight</a> &middot; <a href="https://quixilver777.github.io/polyv2-mcp/">PolyV2 MCP</a> &middot; <a href="https://quixilver777.github.io/chain-route-compare/">Chain Route Compare</a> &middot; <a href="https://quixilver777.github.io/glamguard-preflight/">GlamGuard Preflight</a></p></footer>
+</body></html>
