@@ -1,0 +1,35 @@
+# 7702shield-lite
+
+> Free, MIT-licensed, zero-dependency scanner (CLI, GitHub Action and zero-install browser demo) for EIP-7702 delegation, EIP-5792 batching, Base USDC vs bridged USDbC, and payment replay-lock footguns in Solidity, TypeScript, JavaScript, Python and config files.
+
+- Landing page and live browser scanner: https://quixilver777.github.io/7702shield-lite/
+- Source (MIT): https://github.com/QuiXilver777/7702shield-lite
+
+## Install / CLI
+
+    npx github:QuiXilver777/7702shield-lite check ./src
+    node bin/7702shield.mjs check ../my-project --format json
+    node bin/7702shield.mjs decode 0xef0100d8da6bf26964af9d7eed9e03e53415d37aa96045
+    node bin/7702shield.mjs rules
+
+GitHub Action: `uses: QuiXilver777/7702shield-lite@v1`
+
+## Lite rules
+
+- S7702-L01 (error): bridged USDbC 0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA without native Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.
+- S7702-L02 (error): EOA checks via extcodesize == 0 / code.length == 0 / isContract().
+- S7702-L03 (warning): tx.origin == msg.sender checks.
+- S7702-L04 (warning): wallet_sendCalls without an ordinary-transaction fallback.
+- S7702-L05 (warning): replay lock keyed by transaction hash only, without log_index.
+- S7702-L06 (warning): delegation indicator parsed with a prefix other than 0xef0100 or wrong length.
+
+## Verified facts
+
+- EIP-7702 delegation indicator = 0xef0100 || address = 23 bytes; EXTCODESIZE of a delegated EOA returns 23; an authorization with chain_id = 0 is valid on every chain.
+- EIP-5792 wallet_sendCalls takes version "2.0.0", a hex chainId (Base = 0x2105) and atomicRequired.
+- Base native USDC is 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913; bridged USDbC is 0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA.
+
+## Paid kit and referrals
+
+- Paid: 7702Shield Vault (full 15-rule scanner, Base EIP-7702 / EIP-5792 TypeScript test harness, wallet compatibility matrix), $39 in Base USDC ($33 referred; $10 instant Base USDC to the referrer). Collective unlock: extra modules unlock for all holders at 10, 25 and 50 backers. https://shield7702-checkout.revenue-agent-jw.workers.dev/ (live progress: https://shield7702-checkout.revenue-agent-jw.workers.dev/api/progress)
+- Refer & Earn (instant Base USDC referral links, no sign-up): https://quixilver777.github.io/splitkit-verify/affiliates.html
